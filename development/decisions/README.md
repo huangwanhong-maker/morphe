@@ -31,6 +31,7 @@ Each record captures one decision that shapes the structure, interfaces or tooli
 | [0020](0020-blocks-cut-vertices-and-bridges.md) | Blocks, cut vertices and bridges of a multigraph, by Hopcroft and Tarjan's lowpoints in one iterative search | Accepted, provisionally |
 | [0021](0021-normal-forms-of-traces.md) | Normal forms of traces: words over an alphabet with an independence, their causal order, lexicographic and Foata normal forms, equivalence checked apart by the projection lemma | Accepted, provisionally |
 | [0022](0022-straight-line-grammars-by-re-pair.md) | Straight-line grammars of a set of words by Re-Pair: the most frequent pair replaced by a new letter until no pair occurs twice, occurrences without overlap, exact expansion | Accepted, provisionally |
+| [0023](0023-spins-on-a-worldline-complex.md) | Spins on a worldline complex: faces labelled in ℤ₂^N, the record closed at a moment so that every meeting opens a lens, the boundary by differences, the network of a moment with each node's defect the boundary on its segment, pushforwards along partial maps of codes commuting with both | Accepted, provisionally |
 
 ## 2. Template
 
