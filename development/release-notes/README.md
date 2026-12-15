@@ -13,6 +13,7 @@ A running record, for readers, of what each commit made possible or better. It i
 
 | Date | Commits |
 |---|---|
+| [2026-12-15](2026-12-15.md) | Canonical labellings in full, orders of elimination and treewidth |
 | [2026-12-03](2026-12-03.md) | Spins on a worldline complex |
 | [2026-11-26](2026-11-26.md) | Straight-line grammars by Re-Pair |
 | [2026-11-20](2026-11-20.md) | Normal forms of traces |

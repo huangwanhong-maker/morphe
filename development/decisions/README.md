@@ -32,6 +32,7 @@ Each record captures one decision that shapes the structure, interfaces or tooli
 | [0021](0021-normal-forms-of-traces.md) | Normal forms of traces: words over an alphabet with an independence, their causal order, lexicographic and Foata normal forms, equivalence checked apart by the projection lemma | Accepted, provisionally |
 | [0022](0022-straight-line-grammars-by-re-pair.md) | Straight-line grammars of a set of words by Re-Pair: the most frequent pair replaced by a new letter until no pair occurs twice, occurrences without overlap, exact expansion | Accepted, provisionally |
 | [0023](0023-spins-on-a-worldline-complex.md) | Spins on a worldline complex: faces labelled in ℤ₂^N, the record closed at a moment so that every meeting opens a lens, the boundary by differences, the network of a moment with each node's defect the boundary on its segment, pushforwards along partial maps of codes commuting with both | Accepted, provisionally |
+| [0024](0024-canonical-labellings-elimination-orders-and-treewidth.md) | Canonical labellings by individualisation and refinement in full; orders of elimination, greedy and by search within a width, with a rule that keeps every vertex attached by an edge of the graph; treewidth exactly to 24 vertices | Accepted, provisionally (2026-12-03) |
 
 ## 2. Template
 
