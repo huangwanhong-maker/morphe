@@ -118,8 +118,9 @@ inline Poly edge(const Poly& f, Gaussian a, Gaussian b) {
 }
 } // namespace detail
 
-// Both functions require endpoints off the real zero set.
-inline int distinct_roots(RealPoly f, Q a, Q b) {
+// Sum of the signs of g over distinct real zeros of f in (a,b).
+// Both endpoints must be off the real zero set of f.
+inline int sturm_tarski(RealPoly f, const RealPoly& g, Q a, Q b) {
   using namespace detail;
   trim(f);
   if (!(a < b) || value(f, a).is_zero() || value(f, b).is_zero())
@@ -127,8 +128,16 @@ inline int distinct_roots(RealPoly f, Q a, Q b) {
   RealPoly derivative;
   for (size_t j = 1; j < f.size(); j++)
     derivative.push_back(Q(arithmetic::Integer(j)) * f[j]);
-  auto seq = chain(f, derivative);
+  RealPoly numerator(derivative.size() + g.size());
+  for (size_t j = 0; j < derivative.size(); ++j)
+    for (size_t k = 0; k < g.size(); ++k)
+      numerator[j+k] += derivative[j] * g[k];
+  auto seq = chain(f, numerator);
   return changes(seq, a) - changes(seq, b);
+}
+
+inline int distinct_roots(RealPoly f, Q a, Q b) {
+  return sturm_tarski(std::move(f), {Q(1)}, a, b);
 }
 
 struct Winding {

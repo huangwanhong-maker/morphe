@@ -8,6 +8,8 @@
 
 [Exact polynomial systems](ideals.md) cover sparse multivariate arithmetic, certified Gröbner bases, elimination, saturation, quotient matrices and tangent spaces over ℚ.
 
+[Finite schemes](finite_schemes.md) add certified order conversion, real root counts, separating coordinates and sign queries at isolated points.
+
 [Tensor algebra and arithmetic tensor geometry](arithmetic_tensor.md) include exact contractions, site maps, symbolic shared indices and finite dyadic estimates.
 
 [Complex geometry](complex_geometry.md) covers the projective line, conformal metric scaling and polynomial winding counts along rational polygons.
