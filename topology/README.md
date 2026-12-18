@@ -1,6 +1,6 @@
 # topology: Complexes and Their Invariants
 
-*Status: draft (2026-10-23): CW and simplicial complexes, a catalogue of constructions, homology, cohomology and fundamental groups, surfaces, manifolds, collapses, dual 2-complexes and coloured graphs; persistent homology over ℤ/2, the cycles over ℤ/2, Atkin's Q-analysis and the worldline complex of a record of encounters (2026-10-24).* Simplicial sets, persistence over other fields, and the recognition of 3-manifolds and knots remain open ([decision 0004](../development/decisions/0004-the-first-slice-cell-complexes.md), §2.2).
+*Status is draft.* The module covers CW and simplicial complexes, homology, cohomology, fundamental groups, surfaces, manifolds, collapses, dual 2-complexes, coloured graphs, Atkin's Q-analysis and worldline complexes. Cellular persistence and cycle support use ℤ/2. [Cup products and higher operations](operations.md) work over prime fields, including persistence of product spans, degree partitions, Bockstein images and a marked Massey triple. Simplicial sets and the recognition of 3-manifolds and knots remain open ([decision 0004](../development/decisions/0004-the-first-slice-cell-complexes.md), §2.2).
 
 [Filtered Morse contractions](filtered_morse.md) return generators and fillings on the original complex. [Steenrod operations](steenrod.md) resolve additional structure on cohomology. [Zigzag and grid persistence](zigzag.md) handle changing simplicial complexes and two simultaneous thresholds over F₂. See the [comparison of methods](methods-survey.md).
 
@@ -37,6 +37,9 @@ Spaces built from cells, and what can be computed of them exactly. The 2-complex
 | `worldlines.hpp` | `Encounters{participants, present, pairs}`; `worldline_complex(R)` → `WorldlineComplex{cw, worldline, segments, segments_of, lenses, lenses_of, path}`; `refined_worldlines(R, W)` → `RefinedWorldlines{cw, presences, presence_of, temporal, rung_edge, rung_of_edge, triangles}` |
 | `spins.hpp` | `Spin` (a sorted set of atoms, ℤ₂^N); `spin_sum`, `is_spin`, `character`, `pushforward`; `closed(R)`, `opened(W, pair, k)`, `jump`; `boundary(R, W, spins, N)`, `is_cycle`; `cut(R, W, spins, N, after)` → `SpinNetwork{after, nodes{participant, segment, defect}, links{lens, a, b, spin}, admissible()}` ([decision 0023](../development/decisions/0023-spins-on-a-worldline-complex.md)) |
 | `persistence.hpp` | `Filtration{vertex, edge, face, higher}` (a stage for each cell, faces no later than cofaces); `persistent_homology(X, F, zero_length)` → `PersistenceDiagram{intervals}`, each `PersistenceInterval{dimension, birth, creator, death, killer}`, and `betti(dim, stage)`: the standard reduction of the boundary matrix over ℤ/2 in the order of the filtration (Edelsbrunner, Letscher and Zomorodian 2002; Zomorodian and Carlsson 2005; Edelsbrunner and Harer 2010, §VII.1) |
+| [`cohomology_operations.hpp`](include/morphe/topology/cohomology_operations.hpp) | `operations::Ring` contracts cochains over a prime field. `lift_obstruction`, `bockstein` and `triple_massey` return representatives, primitives and indeterminacy where applicable. |
+| [`presentation_space.hpp`](include/morphe/topology/presentation_space.hpp) | `operations::presentation_space` gives a simplicial presentation two-complex with oriented generator loops, relator discs and dual cochains. |
+| [`cup_persistence.hpp`](include/morphe/topology/cup_persistence.hpp) | Signed `operations::Pullback`, `cup_profile`, `partition_profile`, and `massey_profile` for finite forward diagrams |
 | [`zigzag.hpp`](include/morphe/topology/zigzag.hpp) | `zigzag::decompose` computes interval representatives for arbitrary finite paths over F₂. `verify` checks the decomposition, and `rank_invariant` and `invert` give an independent multiplicity calculation. |
 | [`zigzag_homology.hpp`](include/morphe/topology/zigzag_homology.hpp) | `zigzag::Homology`, induced simplicial maps, changing snapshots with stable vertex labels, union or intersection bridges and lifted cycles |
 | [`bifiltration.hpp`](include/morphe/topology/bifiltration.hpp) | `zigzag::bifiltration`, commuting grids, arbitrary comparable walks, signed rank rectangles and bigraded Betti numbers |
@@ -48,6 +51,8 @@ Spaces built from cells, and what can be computed of them exactly. The 2-complex
 | `bubbles.hpp` | bubbles, the interactions of invariant theories as bipartite r-coloured graphs: (φ̄φ)^k, (φ̄·φ)^k, tr(MM†)^k, the quadratic bubble, quartic melons, the wheel K₃,₃, the necklace; their automorphism groups; the gluing of bubbles by a propagator matching into (r+1)-coloured Feynman graphs (physis decision 0006) |
 
 ## 4. Checks
+
+[Cohomology operations checks](operations.md#reproduction) compare exact contraction identities, Moore spaces of orders three and nine, Sq¹ on a suspension, degree partitions on wedges and persistent products under collapsing maps. An independent unitriangular calculation checks signed triple evaluations and all five members of a nontrivial affine coset.
 
 [Zigzag and grid checks](zigzag.md#costs-related-methods-and-reproduction) include independent limit and colimit enumeration, direct-sum certificates, disappearing and returning cycles, scalar CW comparisons, and two grids with equal ranks and different relations.
 
@@ -85,8 +90,8 @@ morphe `algebra` (and through it `arithmetic`) and `combinatorics`.
 
 ## 7. Open Questions
 
-1. **Cup products and cohomology operations,** for the intersection forms and characteristic classes that gauge theory and quantum gravity ask for.
-2. **Collapses in dimension 3 and above,** and discrete Morse theory, which need regular complexes or more data than incidences.
+1. **Higher defining systems** beyond triples, including coherent transfer of cochain operations across diagrams.
+2. **Collapses in dimension 3 and above**, including the search for optimal discrete Morse matchings on regular complexes.
 3. **Recognition of the 3-sphere** (Rubinstein and Thompson), to make manifold recognition exact in dimension 4.
 4. **Non-orientable coloured graphs** (non-bipartite), and the coloured graphs of a given manifold (crystallisations of minimal size).
 5. **Products and joins of simplicial complexes, and quotients by free actions,** which physis's `quantum_gravity` checks now build for themselves (staircase products ∂Δ³ × Cₙ for S² × S¹, joins of cycles and their quotients for lens spaces); and a test that a coloured graph encodes a manifold (all its bubbles spheres).
