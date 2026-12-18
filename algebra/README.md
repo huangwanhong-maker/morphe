@@ -12,6 +12,8 @@
 
 [Tensor algebra and arithmetic tensor geometry](arithmetic_tensor.md) include exact contractions, site maps, symbolic shared indices and finite dyadic estimates.
 
+[Exterior and Clifford algebra](exterior.md) covers signed products, metric duality, linear maps, reflection and exact recovery of subspaces from Plücker coordinates.
+
 [Complex geometry](complex_geometry.md) covers the projective line, conformal metric scaling and polynomial winding counts along rational polygons.
 
 [Lie algebras over ℚ](lie.md) include exact structure and representation checks, derived series, central extensions and Chevalley–Eilenberg cohomology.
