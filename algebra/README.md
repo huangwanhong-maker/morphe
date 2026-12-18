@@ -1,10 +1,12 @@
 # algebra: Exact Linear Algebra, Homology, Groups and Their Representations
 
-*Status: draft (2026-10-24): integer matrices and the Smith normal form, chain complexes and their homology, finitely presented groups, finite groups; linear algebra over exact fields, character tables, group algebras and their Wedderburn decomposition, the representations of the symmetric groups, Fourier transforms on finite groups.* Coset enumeration, rewriting, Lie algebras over general rings and universal algebra are planned ([decision 0004](../development/decisions/0004-the-first-slice-cell-complexes.md), §2.1).
+*Status: draft (2026-10-24): integer matrices and the Smith normal form, chain complexes and their homology, finitely presented groups, finite groups; linear algebra over exact fields, character tables, group algebras and their Wedderburn decomposition, the representations of the symmetric groups, Fourier transforms on finite groups.* Completion of rewriting systems, Lie algebras over general rings and universal algebra are planned ([decision 0004](../development/decisions/0004-the-first-slice-cell-complexes.md), §2.1).
 
 *New (2026-11-13):* the braid groups ([decision 0014](../development/decisions/0014-braid-groups.md)): words in Artin's generators, the word problem by Dehornoy's handle reduction and by Artin's action on the free group, Dynnikov's coordinates, and the Burau representation with the Alexander polynomial of a closure. kinesis reads braids from trajectories on them.
 
 *New (2026-10-24):* the representation theory of finite groups, exactly: the character table of any group given by its table (Dixon–Schneider, values in ℚ(ζ_e)); the group algebra K[G] with its central primitive idempotents and its blocks, ℂ[G] ≅ ⊕_χ M_{χ(1)}(ℂ) measured rather than assumed, and the rational blocks, ℚ[C_n] ≅ ⊕_{d | n} ℚ(ζ_d); Young's seminormal form of S_n with the Murnaghan–Nakayama rule and the hook length formula, the Fourier transform on S_n and the matrix units of ℚ[S_n]; the Fourier transform of finite abelian groups and the fast Walsh–Hadamard transform. They are the algebra of group-equivariant grammars for genomes.
+
+[Finite-index subgroups](cosets.md) include coset enumeration with replayable proofs, Schreier presentations, membership and cellular covering spaces.
 
 [Integer modules](integer_modules.md) include row Hermite form with witnesses, integral solutions, submodule intersections and induced maps of abelian presentations.
 
@@ -108,6 +110,6 @@ morphe `arithmetic`.
 
 1. **Large residues.** The dense phase is cubic; complexes whose reduction leaves thousands of cells would need modular Smith forms (Dumas, Saunders and Villard 2001).
 2. **Larger groups.** The character table is computed from a multiplication table, so its |G|² entries must fit in memory, and every class matrix is formed in full. Groups of permutations by Schreier–Sims, class matrices formed from the elements column by column, and the Galois action used to split several eigenspaces at once would reach much larger groups. The formula of Frobenius and Mednykh and the gauge theories of finite groups can now use the computed tables.
-3. **Coset enumeration and rewriting** (Todd–Coxeter, Knuth–Bendix) for presented groups that are finite or automatic.
+3. **Completion of rewriting systems** (Knuth–Bendix) for finitely presented groups, including a check of confluence when completion succeeds.
 4. **Representations beyond S_n.** Characters give the central idempotents of any group, but primitive (non-central) idempotents and explicit matrices need the representations themselves, and over ℚ their Schur indices as well; constructing them from the characters, or by induction from subgroups, is open.
 5. **Fast Fourier transforms on S_n.** The transform here costs O((n!)²); transforms adapted to the chain S_1 ⊂ S_2 ⊂ ⋯ ⊂ S_n, for which the seminormal basis is made, would reduce it to a small power of n times n!.
