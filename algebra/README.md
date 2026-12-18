@@ -1,10 +1,12 @@
 # algebra: Exact Linear Algebra, Homology, Groups and Their Representations
 
-*Status: draft (2026-10-24): integer matrices and the Smith normal form, chain complexes and their homology, finitely presented groups, finite groups; linear algebra over exact fields, character tables, group algebras and their Wedderburn decomposition, the representations of the symmetric groups, Fourier transforms on finite groups.* Hermite normal forms, coset enumeration, rewriting, Lie algebras over general rings and universal algebra are planned ([decision 0004](../development/decisions/0004-the-first-slice-cell-complexes.md), §2.1).
+*Status: draft (2026-10-24): integer matrices and the Smith normal form, chain complexes and their homology, finitely presented groups, finite groups; linear algebra over exact fields, character tables, group algebras and their Wedderburn decomposition, the representations of the symmetric groups, Fourier transforms on finite groups.* Coset enumeration, rewriting, Lie algebras over general rings and universal algebra are planned ([decision 0004](../development/decisions/0004-the-first-slice-cell-complexes.md), §2.1).
 
 *New (2026-11-13):* the braid groups ([decision 0014](../development/decisions/0014-braid-groups.md)): words in Artin's generators, the word problem by Dehornoy's handle reduction and by Artin's action on the free group, Dynnikov's coordinates, and the Burau representation with the Alexander polynomial of a closure. kinesis reads braids from trajectories on them.
 
 *New (2026-10-24):* the representation theory of finite groups, exactly: the character table of any group given by its table (Dixon–Schneider, values in ℚ(ζ_e)); the group algebra K[G] with its central primitive idempotents and its blocks, ℂ[G] ≅ ⊕_χ M_{χ(1)}(ℂ) measured rather than assumed, and the rational blocks, ℚ[C_n] ≅ ⊕_{d | n} ℚ(ζ_d); Young's seminormal form of S_n with the Murnaghan–Nakayama rule and the hook length formula, the Fourier transform on S_n and the matrix units of ℚ[S_n]; the Fourier transform of finite abelian groups and the fast Walsh–Hadamard transform. They are the algebra of group-equivariant grammars for genomes.
+
+[Integer modules](integer_modules.md) include row Hermite form with witnesses, integral solutions, submodule intersections and induced maps of abelian presentations.
 
 [Exact polynomial systems](ideals.md) cover sparse multivariate arithmetic, certified Gröbner bases, elimination, saturation, quotient matrices and tangent spaces over ℚ.
 
