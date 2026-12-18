@@ -6,6 +6,8 @@
 
 [Integral loops and circular coordinates](circular.md) connect persistent degree-one classes over prime fields to integer representatives, torsion certificates, weighted harmonic maps and two-coordinate reduction. The guide includes an independent [seasonal observation check](circular.md#historical-observation-check) using historical Mauna Loa CO₂ lag pairs.
 
+[Integral persistence and spectral sequences](integral_persistence.md) track torsion, transport cycles and certify a free interval basis or an obstruction. They compare successive pages and the stable filtration quotients, including examples with a nonsplit extension and a Möbius strip.
+
 ## 1. Purpose
 
 Spaces built from cells, and what can be computed of them exactly. The 2-complex is the first object: it carries the fundamental group and the first homology groups; its 2-cells are where the curvature of a lattice gauge field is read; and the Feynman graphs of group field theory are 2-complexes, the dual 2-skeletons of the pseudomanifolds they encode. physis builds its gauge fields, spin foams and discrete spacetimes on these complexes.

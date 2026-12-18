@@ -28,7 +28,13 @@ if(MORPHE_CHECKS)
   morphe_add_check(check_morphe_integral_one SOURCES tests/check_integral_one.cpp LIBRARIES morphe::topology)
   morphe_add_check(check_morphe_circle_coordinates SOURCES tests/check_circle_coordinates.cpp LIBRARIES morphe::topology)
   morphe_add_check(check_morphe_torus_coordinates SOURCES tests/check_torus_coordinates.cpp LIBRARIES morphe::topology)
+  foreach(topic IN ITEMS integral_persistence integral_intervals spectral_sequence filtered_maps)
+    morphe_add_check(check_morphe_${topic} SOURCES tests/check_${topic}.cpp LIBRARIES morphe::topology)
+  endforeach()
 endif()
+
+add_executable(example_morphe_integral EXCLUDE_FROM_ALL examples/integral.cpp)
+target_link_libraries(example_morphe_integral PRIVATE morphe::topology)
 
 add_executable(example_morphe_season EXCLUDE_FROM_ALL examples/season.cpp)
 target_link_libraries(example_morphe_season PRIVATE morphe::topology)
