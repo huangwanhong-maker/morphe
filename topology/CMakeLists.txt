@@ -31,7 +31,13 @@ if(MORPHE_CHECKS)
   foreach(topic IN ITEMS integral_persistence integral_intervals spectral_sequence filtered_maps)
     morphe_add_check(check_morphe_${topic} SOURCES tests/check_${topic}.cpp LIBRARIES morphe::topology)
   endforeach()
+  foreach(topic IN ITEMS cochains laplacian spectrum intervals updates)
+    morphe_add_check(check_morphe_sheaf_${topic} SOURCES tests/check_sheaf_${topic}.cpp LIBRARIES morphe::topology)
+  endforeach()
 endif()
+
+add_executable(example_morphe_sheaf EXCLUDE_FROM_ALL examples/sheaf.cpp)
+target_link_libraries(example_morphe_sheaf PRIVATE morphe::topology)
 
 add_executable(example_morphe_integral EXCLUDE_FROM_ALL examples/integral.cpp)
 target_link_libraries(example_morphe_integral PRIVATE morphe::topology)
