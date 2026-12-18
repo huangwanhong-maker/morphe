@@ -1,6 +1,6 @@
 # algebra: Exact Linear Algebra, Homology, Groups and Their Representations
 
-*Status: draft (2026-10-24): integer matrices and the Smith normal form, chain complexes and their homology, finitely presented groups, finite groups; linear algebra over exact fields, character tables, group algebras and their Wedderburn decomposition, the representations of the symmetric groups, Fourier transforms on finite groups.* Hermite normal forms, permutation groups by Schreier–Sims, coset enumeration, rewriting, Lie algebras over general rings and universal algebra are planned ([decision 0004](../development/decisions/0004-the-first-slice-cell-complexes.md), §2.1).
+*Status: draft (2026-10-24): integer matrices and the Smith normal form, chain complexes and their homology, finitely presented groups, finite groups; linear algebra over exact fields, character tables, group algebras and their Wedderburn decomposition, the representations of the symmetric groups, Fourier transforms on finite groups.* Hermite normal forms, coset enumeration, rewriting, Lie algebras over general rings and universal algebra are planned ([decision 0004](../development/decisions/0004-the-first-slice-cell-complexes.md), §2.1).
 
 *New (2026-11-13):* the braid groups ([decision 0014](../development/decisions/0014-braid-groups.md)): words in Artin's generators, the word problem by Dehornoy's handle reduction and by Artin's action on the free group, Dynnikov's coordinates, and the Burau representation with the Alexander polynomial of a closure. kinesis reads braids from trajectories on them.
 
@@ -13,6 +13,8 @@
 [Complex geometry](complex_geometry.md) covers the projective line, conformal metric scaling and polynomial winding counts along rational polygons.
 
 [Lie algebras over ℚ](lie.md) include exact structure and representation checks, derived series, central extensions and Chevalley–Eilenberg cohomology.
+
+[Permutation groups](stabilizer_chain.md) use deterministic Schreier–Sims for orders, stabilizers, membership and indexed traversal without a full group table.
 
 ## 1. Purpose
 
