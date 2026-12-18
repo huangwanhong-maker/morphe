@@ -49,7 +49,7 @@ class StabilizerChain {
     levels_.clear();
     order_ = 1;
     std::vector<size_t> active(strong_.size());
-    std::iota(active.begin(), active.end(), 0);
+    std::iota(active.begin(), active.end(), size_t{0});
     for (auto point : base_) {
       if (active.empty()) break;
       Level l{point, active, {point}, {{point, 0}}, {id_}, {id_}};
@@ -99,7 +99,7 @@ public:
   StabilizerChain(size_t degree, const Generators& generators, Permutation prefix = {}) {
     if (degree > std::numeric_limits<Point>::max()) throw std::length_error("permutation degree");
     id_.resize(degree);
-    std::iota(id_.begin(), id_.end(), 0);
+    std::iota(id_.begin(), id_.end(), Point{0});
     std::vector<bool> used(degree);
     for (auto x : prefix) {
       if (x >= degree || used[x]) throw std::invalid_argument("invalid base prefix");

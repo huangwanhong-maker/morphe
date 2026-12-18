@@ -273,6 +273,21 @@ inline Basis groebner(Ring r, const Polys& inputs) {
   return reduced;
 }
 
+// Check Buchberger's criterion independently of any witness presentation.
+inline bool critical_pairs_vanish(const Basis& b) {
+  b.check_ring();
+  for (size_t i = 0; i < b.elements.size(); i++)
+    for (size_t j = 0; j < i; j++) {
+      auto [u, v] = multipliers(b.elements[i], b.elements[j]);
+      if (!divide(u * b.elements[i] - v * b.elements[j], b.elements).remainder.is_zero()) return false;
+    }
+  return true;
+}
+
+inline void require_groebner(const Basis& b) {
+  if (!critical_pairs_vanish(b)) throw std::invalid_argument("basis fails Buchberger criterion");
+}
+
 // Independently check equality of ideals, reducedness and all S-pairs, including skipped pairs.
 inline bool verify(const Basis& b, const Polys& inputs) {
   auto outside = [&](const Polynomial& p) { return p.ring() != b.ring; };
@@ -293,18 +308,14 @@ inline bool verify(const Basis& b, const Polys& inputs) {
       if (i != j) {
         for (const auto& [v, c] : b.elements[i].terms())
           if (divides(b.elements[j].leading().first, v)) return false;
-        if (i < j) {
-          auto [u, v] = multipliers(b.elements[i], b.elements[j]);
-          if (!divide(u * b.elements[i] - v * b.elements[j], b.elements).remainder.is_zero()) return false;
-        }
       }
-  return true;
+  return critical_pairs_vanish(b);
 }
 
 // Adjoin t with 1 - t h and eliminate t to compute I : h^infinity.
 inline Polys eliminate_prefix(const Basis& b, size_t count, Order result = Order::grevlex) {
   if (b.ring.order != Order::lex || count > b.ring.variables) throw std::invalid_argument("lex prefix required");
-  b.check_ring();
+  require_groebner(b);
   Ring r{b.ring.variables - count, result};
   Polys out;
   for (const auto& g : b.elements) {
@@ -344,7 +355,7 @@ struct Quotient {
 };
 inline Quotient quotient(const Basis& b, size_t limit = 512) {
   auto r = b.ring;
-  b.check_ring();
+  require_groebner(b);
   std::vector<bool> bounded(r.variables);
   for (const auto& g : b.elements) {
     auto m = g.leading().first;

@@ -63,5 +63,11 @@ int main() {
   s.require("reject inhomogeneous lex", rejects([&] { hilbert_series(groebner(lex, {x * x - x})); }));
   s.require("bounded lcm lattice", rejects([&] { hilbert_series(gb, 1); }));
   s.require("bounded numerator", rejects([&] { hilbert_series(gb, 100, 1); }));
+  Ring two{2};
+  auto u = Polynomial::variable(two, 0), v = Polynomial::variable(two, 1);
+  Basis invalid{two, 2, {u * u + v * v, u * v}, {}};
+  s.require("reject incomplete basis", rejects([&] { hilbert_series(invalid); }));
+  auto corrected = hilbert_series(groebner(two, invalid.elements));
+  s.require("complete intersection", corrected.dimension == 0 && corrected.at(3) == 0 && corrected.multiplicity() == 4);
   return s.done();
 }

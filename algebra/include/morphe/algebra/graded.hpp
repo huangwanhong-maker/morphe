@@ -41,7 +41,7 @@ inline size_t total_degree(const Monomial& m) {
 // either order for a homogeneous ideal. Nonhomogeneous grevlex gives
 // the associated graded dimensions of the total-degree filtration.
 inline HilbertSeries hilbert_series(const Basis& b, size_t max_terms = 100000, size_t max_degree = 100000) {
-  b.check_ring();
+  require_groebner(b);
   std::map<Monomial, Z> terms;
   terms.emplace(Monomial(b.ring.variables), 1);
   for (const auto& g : b.elements) {
