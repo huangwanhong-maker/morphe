@@ -6,6 +6,8 @@
 
 *New (2026-10-24):* the representation theory of finite groups, exactly: the character table of any group given by its table (Dixon–Schneider, values in ℚ(ζ_e)); the group algebra K[G] with its central primitive idempotents and its blocks, ℂ[G] ≅ ⊕_χ M_{χ(1)}(ℂ) measured rather than assumed, and the rational blocks, ℚ[C_n] ≅ ⊕_{d | n} ℚ(ζ_d); Young's seminormal form of S_n with the Murnaghan–Nakayama rule and the hook length formula, the Fourier transform on S_n and the matrix units of ℚ[S_n]; the Fourier transform of finite abelian groups and the fast Walsh–Hadamard transform. They are the algebra of group-equivariant grammars for genomes.
 
+[Exact polynomial systems](ideals.md) cover sparse multivariate arithmetic, certified Gröbner bases, elimination, saturation, quotient matrices and tangent spaces over ℚ.
+
 ## 1. Purpose
 
 The algebra that topology, physics and the study of symmetric structures need exactly: linear algebra over ℤ and over exact fields, the homology of chain complexes with its generators, groups given by generators and relations, finite groups with the homomorphisms into them, and their representations: characters, group algebras and Fourier transforms. Its numerical counterpart, linear algebra in floating point, is calx's `linalg`; Lie groups acting on space are physis's `symmetry`.
