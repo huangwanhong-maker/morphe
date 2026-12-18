@@ -4,6 +4,8 @@
 
 [Cubical filtrations and bottleneck distance](cubical.md) distinguish vertex and closed-cell samples, support missing entries and periodic axes, and certify the distance by a matching and an obstruction. [Filtered Morse contractions](filtered_morse.md) return generators and fillings on the original complex. [Steenrod operations](steenrod.md) resolve additional structure on cohomology. [Zigzag and grid persistence](zigzag.md) handle changing simplicial complexes and two simultaneous thresholds over F₂. See the [comparison of methods](methods-survey.md).
 
+[Integral loops and circular coordinates](circular.md) connect persistent degree-one classes over prime fields to integer representatives, torsion certificates, weighted harmonic maps and two-coordinate reduction. The guide includes an independent [seasonal observation check](circular.md#historical-observation-check) using historical Mauna Loa CO₂ lag pairs.
+
 ## 1. Purpose
 
 Spaces built from cells, and what can be computed of them exactly. The 2-complex is the first object: it carries the fundamental group and the first homology groups; its 2-cells are where the curvature of a lattice gauge field is read; and the Feynman graphs of group field theory are 2-complexes, the dual 2-skeletons of the pseudomanifolds they encode. physis builds its gauge fields, spin foams and discrete spacetimes on these complexes.
@@ -43,6 +45,10 @@ Spaces built from cells, and what can be computed of them exactly. The 2-complex
 | [`zigzag.hpp`](include/morphe/topology/zigzag.hpp) | `zigzag::decompose` computes interval representatives for arbitrary finite paths over F₂. `verify` checks the decomposition, and `rank_invariant` and `invert` give an independent multiplicity calculation. |
 | [`zigzag_homology.hpp`](include/morphe/topology/zigzag_homology.hpp) | `zigzag::Homology`, induced simplicial maps, changing snapshots with stable vertex labels, union or intersection bridges and lifted cycles |
 | [`bifiltration.hpp`](include/morphe/topology/bifiltration.hpp) | `zigzag::bifiltration`, commuting grids, arbitrary comparable walks, signed rank rectangles and bigraded Betti numbers |
+| [`persistent_one.hpp`](include/morphe/topology/persistent_one.hpp) | `circular::persistence` gives sparse representatives and a triangular certificate for prime-field degree-one intervals. `at` recovers the cocycle and index maps at a chosen grade. |
+| [`integral_one.hpp`](include/morphe/topology/integral_one.hpp) | `circular::integral_basis` returns cycles, duals and torsion fillings. `integer_lift` produces either a congruent integral cocycle or a modular witness. `periods`, `content` and `primitive` measure and reduce winding. |
+| [`circle_coordinates.hpp`](include/morphe/topology/circle_coordinates.hpp) | `circular::smooth` minimizes weighted energy over rational potentials. `verify_circle` checks divergence and pinning, `winding` pairs with closed walks and `interpolate` extends over simplices. |
+| [`torus_coordinates.hpp`](include/morphe/topology/torus_coordinates.hpp) | `circular::reduce_pair` and `verify_pair` for two harmonic axes, a unimodular basis change and the index in their primitive closure |
 | `surfaces.hpp` | `classify_surface(X)` → `SurfaceType{surface, closed, orientable, euler, genus, crosscaps, boundary_components, name, normal_form, reason, orientation}` |
 | `manifolds.hpp` | `manifold_type(K)` → `ManifoldType{dimension, pure, pseudomanifold, manifold, exact, closed, reason}` |
 | `collapse.hpp` | `collapse(X)` → `Collapse{attempted, collapsible, steps, moves, remaining, …}` |
@@ -51,6 +57,8 @@ Spaces built from cells, and what can be computed of them exactly. The 2-complex
 | `bubbles.hpp` | bubbles, the interactions of invariant theories as bipartite r-coloured graphs: (φ̄φ)^k, (φ̄·φ)^k, tr(MM†)^k, the quadratic bubble, quartic melons, the wheel K₃,₃, the necklace; their automorphism groups; the gluing of bubbles by a propagator matching into (r+1)-coloured Feynman graphs (physis decision 0006) |
 
 ## 4. Checks
+
+[Integral loop and phase checks](circular.md#reproduction) compare 1,800 field ranks against direct cycle and boundary dimensions, verify the obstruction missed by the first Bockstein on an order-nine Moore space, test gauge invariance and enumerate short torus bases. The optional offline check compares the phase with an independent geometric winding and a SymPy rational solve.
 
 [Cohomology operations checks](operations.md#reproduction) compare exact contraction identities, Moore spaces of orders three and nine, Sq¹ on a suspension, degree partitions on wedges and persistent products under collapsing maps. An independent unitriangular calculation checks signed triple evaluations and all five members of a nontrivial affine coset.
 
