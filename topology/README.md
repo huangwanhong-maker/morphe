@@ -2,6 +2,8 @@
 
 *Status: draft (2026-10-23): CW and simplicial complexes, a catalogue of constructions, homology, cohomology and fundamental groups, surfaces, manifolds, collapses, dual 2-complexes and coloured graphs; persistent homology over ℤ/2, the cycles over ℤ/2, Atkin's Q-analysis and the worldline complex of a record of encounters (2026-10-24).* Cubical complexes, simplicial sets, persistence over other fields, cup products, discrete Morse theory, the recognition of 3-manifolds and knots are planned ([decision 0004](../development/decisions/0004-the-first-slice-cell-complexes.md), §2.2).
 
+[Filtered Morse contractions](filtered_morse.md) return generators and fillings on the original complex. [Steenrod operations](steenrod.md) resolve additional structure on cohomology. See the [comparison of methods](methods-survey.md).
+
 ## 1. Purpose
 
 Spaces built from cells, and what can be computed of them exactly. The 2-complex is the first object: it carries the fundamental group and the first homology groups; its 2-cells are where the curvature of a lattice gauge field is read; and the Feynman graphs of group field theory are 2-complexes, the dual 2-skeletons of the pseudomanifolds they encode. physis builds its gauge fields, spin foams and discrete spacetimes on these complexes.
