@@ -12,6 +12,8 @@
 
 [Integer modules](integer_modules.md) include row Hermite form with witnesses, integral solutions, submodule intersections and induced maps of abelian presentations.
 
+[Hyperplane arrangements](arrangements.md) connect exact signed circuits and real faces to Varchenko–Gel'fand chamber functions, Orlik–Solomon cohomology, symmetry and Aomoto resonance.
+
 [Chain maps](chain_maps.md) compute induced maps on integral homology, explicit fillings, mapping cones and homotopies.
 
 [Polynomial matrices and canonical forms](canonical_forms.md) include resultants, square-free factors, polynomial Smith witnesses, cyclic bases, primary projectors and additive Jordan–Chevalley decomposition over ℚ.
