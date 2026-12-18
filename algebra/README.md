@@ -16,6 +16,8 @@
 
 [Permutation groups](stabilizer_chain.md) use deterministic Schreier–Sims for orders, stabilizers, membership and indexed traversal without a full group table.
 
+[Graded quotients and syzygies](graded.md) add Hilbert functions, dimension and multiplicity, first relations and constructive radical membership.
+
 ## 1. Purpose
 
 The algebra that topology, physics and the study of symmetric structures need exactly: linear algebra over ℤ and over exact fields, the homology of chain complexes with its generators, groups given by generators and relations, finite groups with the homomorphisms into them, and their representations: characters, group algebras and Fourier transforms. Its numerical counterpart, linear algebra in floating point, is calx's `linalg`; Lie groups acting on space are physis's `symmetry`.
