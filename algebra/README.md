@@ -14,6 +14,8 @@
 
 [Hyperplane arrangements](arrangements.md) connect exact signed circuits and real faces to Varchenko–Gel'fand chamber functions, Orlik–Solomon cohomology, symmetry and Aomoto resonance.
 
+[Matroid geometry](matroid_geometry.md) connects weighted ultrametric fitting to balanced Bergman fans, tropical divisor intersections, Chow rings and exact Hodge–Riemann signatures. A road-distance example checks the fit by enumerating every binary hierarchy of five cities.
+
 [Chain maps](chain_maps.md) compute induced maps on integral homology, explicit fillings, mapping cones and homotopies.
 
 [Polynomial matrices and canonical forms](canonical_forms.md) include resultants, square-free factors, polynomial Smith witnesses, cyclic bases, primary projectors and additive Jordan–Chevalley decomposition over ℚ.
