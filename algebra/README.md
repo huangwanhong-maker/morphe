@@ -8,6 +8,8 @@
 
 [Exact polynomial systems](ideals.md) cover sparse multivariate arithmetic, certified Gröbner bases, elimination, saturation, quotient matrices and tangent spaces over ℚ.
 
+[Tensor algebra and arithmetic tensor geometry](arithmetic_tensor.md) include exact contractions, site maps, symbolic shared indices and finite dyadic estimates.
+
 ## 1. Purpose
 
 The algebra that topology, physics and the study of symmetric structures need exactly: linear algebra over ℤ and over exact fields, the homology of chain complexes with its generators, groups given by generators and relations, finite groups with the homomorphisms into them, and their representations: characters, group algebras and Fourier transforms. Its numerical counterpart, linear algebra in floating point, is calx's `linalg`; Lie groups acting on space are physis's `symmetry`.
