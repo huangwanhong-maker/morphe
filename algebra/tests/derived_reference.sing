@@ -1,0 +1,22 @@
+// Run with Singular -q derived_reference.sing. Each row prints i,
+// then Tor_i and Ext^i as triples of lengths of H, H/mH, H/(x+y)H.
+// All modules here have finite-dimensional homology over Q.
+LIB "homolog.lib";
+ring r=0,(x,y,z,w),dp;
+ideal A=xz-y2,xw-yz,yw-z2;
+ideal B=x2,xy,y2,z2,w2;
+module C=[x,0],[y,x],[z,y],[w,z],[0,w];
+proc stats(module P) {
+  module F=freemodule(nrows(P));
+  return(string(vdim(std(P)))+","+string(vdim(std(P+maxideal(1)*F)))+","+string(vdim(std(P+(x+y)*F))));
+}
+proc compare(module M,module N){
+  int k;
+  for(k=0;k<=4;k++) {
+    print("row "+string(k)+" "+stats(Tor(k,M,N))+" "+stats(Ext(k,M,N)));
+  }
+}
+compare(A,B);
+compare(C,B);
+compare(B,C);
+quit;

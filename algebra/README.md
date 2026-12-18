@@ -34,6 +34,8 @@
 
 [Polynomial modules and minimal graded resolutions](resolutions.md) add module Gröbner bases with lifts, kernels, pullbacks and intersections, higher syzygies, exactness checks and Betti tables over ℚ.
 
+[Derived functors and intersections](derived.md) give presentations of Tor and graded Ext, maps in both variables, comparison homotopies, connecting morphisms, Yoneda products, extension classes and explicit splittings. Geometric examples compute excess intersection classes and finite-length Tor sums.
+
 ## 1. Purpose
 
 The algebra that topology, physics and the study of symmetric structures need exactly: linear algebra over ℤ and over exact fields, the homology of chain complexes with its generators, groups given by generators and relations, finite groups with the homomorphisms into them, and their representations: characters, group algebras and Fourier transforms. Its numerical counterpart, linear algebra in floating point, is calx's `linalg`; Lie groups acting on space are physis's `symmetry`.
@@ -71,10 +73,15 @@ The algebra that topology, physics and the study of symmetric structures need ex
 | [`polynomial_modules.hpp`](include/morphe/algebra/polynomial_modules.hpp) | Free-module division, certified Gröbner bases, kernels, pullbacks and intersections over ℚ[x] |
 | [`resolutions.hpp`](include/morphe/algebra/resolutions.hpp) | Minimal graded resolutions, comparison maps on cokernels, exactness, Betti tables, regularity, depth and Hilbert series |
 | [`monomial_betti.hpp`](include/morphe/algebra/monomial_betti.hpp) | Multigraded Betti numbers of monomial quotients from exact Taylor strand homology |
+| [`graded_modules.hpp`](include/morphe/algebra/graded_modules.hpp), [`comparison.hpp`](include/morphe/algebra/comparison.hpp) | Signed internal degrees, subquotient coordinates and fillings, comparison lifts and homotopies |
+| [`derived.hpp`](include/morphe/algebra/derived.hpp), [`extensions.hpp`](include/morphe/algebra/extensions.hpp) | Tor, internal Ext, induced and connecting maps, Yoneda composition and short exact sequences |
+| [`derived_intersection.hpp`](include/morphe/algebra/derived_intersection.hpp) | First Tor as intersection modulo product, Euler characteristic at the homogeneous origin |
 
 ## 4. Checks
 
 [Polynomial module and resolution checks](resolutions.md#independent-checks-and-reproduction) include maps into both sides of an intersection, shifted unit elimination, exactness beyond zero compositions, and Betti tables compared against Taylor and Koszul homology.
+
+[Derived functor checks](derived.md#verification) compare Tor and Ext with Singular, verify long exact sequences and distinguish extension classes through explicit maps.
 
 `tests/check_algebra.cpp`: a textbook Smith form; U A V = D, unimodularity and the divisibility chain on 300 random matrices, d₁ and d₁d₂ against gcds of minors; ranks modulo primes; the homology of 40 complexes built from known elementary pieces and disguised by random unimodular changes of basis, with generators that are cycles, free generators independent modulo boundaries, and Betti numbers mod 2 by universal coefficients; ℝP² with its torsion generator and its cohomology; Tietze simplification and abelianisation (surface groups, the Klein bottle); orders and class numbers of seven groups up to A₅; homomorphisms from the groups of the torus, the genus-2 surface, the projective plane and the Klein bottle into them against the formulas of Frobenius and Mednykh, with Frobenius–Schur indicators for the non-orientable ones.
 
