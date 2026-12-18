@@ -10,6 +10,8 @@
 
 [Tensor algebra and arithmetic tensor geometry](arithmetic_tensor.md) include exact contractions, site maps, symbolic shared indices and finite dyadic estimates.
 
+[Complex geometry](complex_geometry.md) covers the projective line, conformal metric scaling and polynomial winding counts along rational polygons.
+
 ## 1. Purpose
 
 The algebra that topology, physics and the study of symmetric structures need exactly: linear algebra over ℤ and over exact fields, the homology of chain complexes with its generators, groups given by generators and relations, finite groups with the homomorphisms into them, and their representations: characters, group algebras and Fourier transforms. Its numerical counterpart, linear algebra in floating point, is calx's `linalg`; Lie groups acting on space are physis's `symmetry`.
