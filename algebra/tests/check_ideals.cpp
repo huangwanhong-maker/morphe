@@ -61,5 +61,11 @@ int main() {
   auto b = groebner(r, eq);
   auto u = Polynomial::variable({2}, 0), v = Polynomial::variable({2}, 1);
   s.require("implicitize parametrized cusp", verify(b, eq) && eliminate_prefix(b, 1) == Polys{u * u * u - v * v});
+  b.certificates[0][0] = u;
+  s.require("reject different ring in witness", !verify(b, eq));
+  s.require("reject different ring in inputs", !verify(groebner(r, eq), {u, v}));
+  rejects("invalid basis for quotient", [&] { quotient(Basis{{1}, 0, {Polynomial::variable({65}, 64)}, {}}); });
+  rejects("invalid basis for elimination",
+          [&] { eliminate_prefix(Basis{{65, Order::lex}, 0, {Polynomial({1, Order::lex}, 1)}, {}}, 65); });
   return s.done();
 }

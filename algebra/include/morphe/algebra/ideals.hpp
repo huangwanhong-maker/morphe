@@ -193,6 +193,10 @@ struct Basis {
   size_t generators;
   Polys elements;
   std::vector<Polys> certificates;
+  void check_ring() const {
+    for (const auto& g : elements)
+      if (g.ring() != ring || g.is_zero()) throw std::invalid_argument("invalid basis element");
+  }
   Division reduce(const Polynomial& f) const {
     if (f.ring() != ring) throw std::invalid_argument("different polynomial ring");
     auto d = divide(f, elements);
@@ -271,6 +275,10 @@ inline Basis groebner(Ring r, const Polys& inputs) {
 
 // Independently check equality of ideals, reducedness and all S-pairs, including skipped pairs.
 inline bool verify(const Basis& b, const Polys& inputs) {
+  auto outside = [&](const Polynomial& p) { return p.ring() != b.ring; };
+  if (std::any_of(inputs.begin(), inputs.end(), outside)) return false;
+  for (const auto& row : b.certificates)
+    if (std::any_of(row.begin(), row.end(), outside)) return false;
   if (b.generators != inputs.size() || b.elements.size() != b.certificates.size()) return false;
   for (size_t i = 0; i < b.elements.size(); i++) {
     const auto& f = b.elements[i];
@@ -296,6 +304,7 @@ inline bool verify(const Basis& b, const Polys& inputs) {
 // Adjoin t with 1 - t h and eliminate t to compute I : h^infinity.
 inline Polys eliminate_prefix(const Basis& b, size_t count, Order result = Order::grevlex) {
   if (b.ring.order != Order::lex || count > b.ring.variables) throw std::invalid_argument("lex prefix required");
+  b.check_ring();
   Ring r{b.ring.variables - count, result};
   Polys out;
   for (const auto& g : b.elements) {
@@ -335,6 +344,7 @@ struct Quotient {
 };
 inline Quotient quotient(const Basis& b, size_t limit = 512) {
   auto r = b.ring;
+  b.check_ring();
   std::vector<bool> bounded(r.variables);
   for (const auto& g : b.elements) {
     auto m = g.leading().first;

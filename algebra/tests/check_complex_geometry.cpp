@@ -3,6 +3,10 @@
 using namespace morphe::algebra::complex_geometry;
 int main() {
   morphe::Suite s;
+  static_assert(!std::constructible_from<Gaussian, double>);
+  const long long wide = 1LL << 32;
+  s.equal("wide coefficient cannot narrow to zero", rectangle_roots({Gaussian(-wide), 1}, {-1, -1}, {1, 1}), 0);
+  s.require("full unsigned range", Gaussian(~0ULL).re == Q::parse("18446744073709551615"));
   auto rejects = [&](const char* name, auto f) {
     try {
       f();

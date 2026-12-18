@@ -3,14 +3,15 @@
 #pragma once
 #include <morphe/arithmetic/rational.hpp>
 #include <algorithm>
-#include <array>
+#include <concepts>
 #include <vector>
 namespace morphe::algebra::complex_geometry {
 using Q = arithmetic::Rational;
 struct Gaussian {
   Q re, im;
   Gaussian(Q x = 0, Q y = 0) : re(x), im(y) {}
-  Gaussian(int x) : re(x) {}
+  template <std::integral T> Gaussian(T x) : re(arithmetic::Integer(x)) {}
+  template <std::floating_point T> Gaussian(T) = delete;
   Gaussian conjugate() const { return {re, -im}; }
   Q norm() const { return re * re + im * im; }
   bool is_zero() const { return re.is_zero() && im.is_zero(); }
