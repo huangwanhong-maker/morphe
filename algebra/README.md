@@ -32,6 +32,8 @@
 
 [Graded quotients and syzygies](graded.md) add Hilbert functions, dimension and multiplicity, first relations and constructive radical membership.
 
+[Polynomial modules and minimal graded resolutions](resolutions.md) add module Gröbner bases with lifts, kernels, pullbacks and intersections, higher syzygies, exactness checks and Betti tables over ℚ.
+
 ## 1. Purpose
 
 The algebra that topology, physics and the study of symmetric structures need exactly: linear algebra over ℤ and over exact fields, the homology of chain complexes with its generators, groups given by generators and relations, finite groups with the homomorphisms into them, and their representations: characters, group algebras and Fourier transforms. Its numerical counterpart, linear algebra in floating point, is calx's `linalg`; Lie groups acting on space are physis's `symmetry`.
@@ -66,8 +68,13 @@ The algebra that topology, physics and the study of symmetric structures need ex
 | `group_algebra.hpp` | `GroupAlgebra<K>` (`zero`, `one`, `basis`, `add`, `subtract`, `scale`, `multiply`, `is_central`, `right_multiplication`, `ideal_dimension`); `central_idempotent`, `wedderburn` → `WedderburnBlock`, `isotypic_components`, `to_cyclotomic`; `rational_wedderburn` → `RationalBlock`; `cyclic_rational_decomposition` → `CyclicBlock` |
 | `symmetric_representations.hpp` | `Partition`, `partitions`, `conjugate`, `cycle_type`, `standard_tableaux`, `hook_length_dimension`, `murnaghan_nakayama`; `SeminormalRep` (`generator`, `apply_generator`, `operator()(σ)`, `tableaux`, `content`); `symmetric_permutations`; `SnFourier` (`images`, `transform`, `inverse`, `matrix_unit`, `minimal_idempotent`), `fourier_sn`, `inverse_fourier_sn` |
 | `abelian_fourier.hpp` | `AbelianFourier` (`coordinates`, `index`, `group`, `pairing`, `character`, `transform`, `inverse`, `transform_by_definition`, `convolve`); `abelian_fourier`, `inverse_abelian_fourier`; `walsh_hadamard`, `inverse_walsh_hadamard` |
+| [`polynomial_modules.hpp`](include/morphe/algebra/polynomial_modules.hpp) | Free-module division, certified Gröbner bases, kernels, pullbacks and intersections over ℚ[x] |
+| [`resolutions.hpp`](include/morphe/algebra/resolutions.hpp) | Minimal graded resolutions, comparison maps on cokernels, exactness, Betti tables, regularity, depth and Hilbert series |
+| [`monomial_betti.hpp`](include/morphe/algebra/monomial_betti.hpp) | Multigraded Betti numbers of monomial quotients from exact Taylor strand homology |
 
 ## 4. Checks
+
+[Polynomial module and resolution checks](resolutions.md#independent-checks-and-reproduction) include maps into both sides of an intersection, shifted unit elimination, exactness beyond zero compositions, and Betti tables compared against Taylor and Koszul homology.
 
 `tests/check_algebra.cpp`: a textbook Smith form; U A V = D, unimodularity and the divisibility chain on 300 random matrices, d₁ and d₁d₂ against gcds of minors; ranks modulo primes; the homology of 40 complexes built from known elementary pieces and disguised by random unimodular changes of basis, with generators that are cycles, free generators independent modulo boundaries, and Betti numbers mod 2 by universal coefficients; ℝP² with its torsion generator and its cohomology; Tietze simplification and abelianisation (surface groups, the Klein bottle); orders and class numbers of seven groups up to A₅; homomorphisms from the groups of the torus, the genus-2 surface, the projective plane and the Klein bottle into them against the formulas of Frobenius and Mednykh, with Frobenius–Schur indicators for the non-orientable ones.
 
