@@ -14,6 +14,8 @@
 
 [Chain maps](chain_maps.md) compute induced maps on integral homology, explicit fillings, mapping cones and homotopies.
 
+[Polynomial matrices and canonical forms](canonical_forms.md) include resultants, square-free factors, polynomial Smith witnesses, cyclic bases, primary projectors and additive Jordan–Chevalley decomposition over ℚ.
+
 [Exact polynomial systems](ideals.md) cover sparse multivariate arithmetic, certified Gröbner bases, elimination, saturation, quotient matrices and tangent spaces over ℚ.
 
 [Finite schemes](finite_schemes.md) add certified order conversion, real root counts, separating coordinates and sign queries at isolated points.

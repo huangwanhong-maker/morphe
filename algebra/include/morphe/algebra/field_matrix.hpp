@@ -104,6 +104,7 @@ struct FieldMatrix {
   FieldMatrix inverse() const {
     if (rows != cols) throw std::invalid_argument("morphe::algebra::FieldMatrix::inverse: a square matrix");
     const std::size_t n = rows;
+    if (n == 0) return identity(0);
     FieldMatrix w(n, 2 * n);
     for (std::size_t i = 0; i < n; i++) {
       for (std::size_t j = 0; j < n; j++) w(i, j) = (*this)(i, j);
