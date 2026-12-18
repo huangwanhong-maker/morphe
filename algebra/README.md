@@ -8,6 +8,8 @@
 
 [Integer modules](integer_modules.md) include row Hermite form with witnesses, integral solutions, submodule intersections and induced maps of abelian presentations.
 
+[Chain maps](chain_maps.md) compute induced maps on integral homology, explicit fillings, mapping cones and homotopies.
+
 [Exact polynomial systems](ideals.md) cover sparse multivariate arithmetic, certified Gröbner bases, elimination, saturation, quotient matrices and tangent spaces over ℚ.
 
 [Finite schemes](finite_schemes.md) add certified order conversion, real root counts, separating coordinates and sign queries at isolated points.
