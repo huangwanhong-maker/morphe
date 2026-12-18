@@ -2,7 +2,7 @@
 
 *Status is draft.* The module covers CW and simplicial complexes, homology, cohomology, fundamental groups, surfaces, manifolds, collapses, dual 2-complexes, coloured graphs, Atkin's Q-analysis and worldline complexes. Cellular persistence and cycle support use ℤ/2. [Cup products and higher operations](operations.md) work over prime fields, including persistence of product spans, degree partitions, Bockstein images and a marked Massey triple. Simplicial sets and the recognition of 3-manifolds and knots remain open ([decision 0004](../development/decisions/0004-the-first-slice-cell-complexes.md), §2.2).
 
-[Filtered Morse contractions](filtered_morse.md) return generators and fillings on the original complex. [Steenrod operations](steenrod.md) resolve additional structure on cohomology. [Zigzag and grid persistence](zigzag.md) handle changing simplicial complexes and two simultaneous thresholds over F₂. See the [comparison of methods](methods-survey.md).
+[Cubical filtrations and bottleneck distance](cubical.md) distinguish vertex and closed-cell samples, support missing entries and periodic axes, and certify the distance by a matching and an obstruction. [Filtered Morse contractions](filtered_morse.md) return generators and fillings on the original complex. [Steenrod operations](steenrod.md) resolve additional structure on cohomology. [Zigzag and grid persistence](zigzag.md) handle changing simplicial complexes and two simultaneous thresholds over F₂. See the [comparison of methods](methods-survey.md).
 
 ## 1. Purpose
 
