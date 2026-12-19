@@ -6,6 +6,9 @@ target_compile_features(morphe_topology INTERFACE cxx_std_20)
 # incidence graphs (formal/graph_rewriting.hpp), and a history of rewrites has a trace (formal/traces.hpp).
 target_link_libraries(morphe_topology INTERFACE morphe::algebra morphe::combinatorics morphe::formal)
 if(MORPHE_CHECKS)
+  foreach(topic IN ITEMS morphisms intervals decomposition obstructions)
+    morphe_add_check(check_morphe_grid_${topic} SOURCES tests/check_grid_${topic}.cpp LIBRARIES morphe::topology)
+  endforeach()
   morphe_add_check(check_morphe_topology SOURCES tests/check_topology.cpp LIBRARIES morphe::topology)
   morphe_add_check(check_morphe_bubbles SOURCES tests/check_bubbles.cpp LIBRARIES morphe::topology)
   morphe_add_check(check_morphe_cubical SOURCES tests/check_cubical.cpp LIBRARIES morphe::topology)
@@ -44,3 +47,6 @@ target_link_libraries(example_morphe_integral PRIVATE morphe::topology)
 
 add_executable(example_morphe_season EXCLUDE_FROM_ALL examples/season.cpp)
 target_link_libraries(example_morphe_season PRIVATE morphe::topology)
+
+add_executable(example_morphe_grid EXCLUDE_FROM_ALL examples/grid.cpp)
+target_link_libraries(example_morphe_grid PRIVATE morphe::topology)

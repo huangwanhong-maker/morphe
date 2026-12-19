@@ -4,6 +4,8 @@
 
 [Cubical filtrations and bottleneck distance](cubical.md) distinguish vertex and closed-cell samples, support missing entries and periodic axes, and certify the distance by a matching and an obstruction. [Filtered Morse contractions](filtered_morse.md) return generators and fillings on the original complex. [Steenrod operations](steenrod.md) resolve additional structure on cohomology. [Zigzag and grid persistence](zigzag.md) handle changing simplicial complexes and two simultaneous thresholds over F₂. See the [comparison of methods](methods-survey.md).
 
+[Decomposing two-parameter persistence](grid.md) computes natural transformations, generalized ranks and genuine indecomposable factors on finite binary grids. A network example gives a checkable obstruction to interval decomposability.
+
 [Integral loops and circular coordinates](circular.md) connect persistent degree-one classes over prime fields to integer representatives, torsion certificates, weighted harmonic maps and two-coordinate reduction. The guide includes an independent [seasonal observation check](circular.md#historical-observation-check) using historical Mauna Loa CO₂ lag pairs.
 
 [Integral persistence and spectral sequences](integral_persistence.md) track torsion, transport cycles and certify a free interval basis or an obstruction. They compare successive pages and the stable filtration quotients, including examples with a nonsplit extension and a Möbius strip.
